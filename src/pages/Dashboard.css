@@ -1,0 +1,199 @@
+.dashboard-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+.dashboard-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.dashboard-header h2 {
+  margin: 0;
+  font-family: var(--heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-h);
+  letter-spacing: -0.03em;
+}
+
+.dashboard-header p {
+  margin: 0;
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Summary Cards — 3-column ruled grid */
+.dashboard-summary-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 2.5rem;
+}
+
+.dashboard-summary-cards > div {
+  padding: 1.75rem 2rem;
+  border-radius: 0 !important;
+  border: none !important;
+  border-right: 1px solid var(--border) !important;
+  box-shadow: none !important;
+  background-color: var(--card-bg) !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: background-color 0.15s ease;
+}
+
+.dashboard-summary-cards > div:last-child {
+  border-right: none !important;
+}
+
+.dashboard-summary-cards > div:hover {
+  background-color: var(--border-light) !important;
+  transform: none;
+  box-shadow: none !important;
+}
+
+.summary-card h3 {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.summary-card .amount {
+  margin: 0;
+  font-family: var(--heading);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--text-h);
+}
+
+.amount.positive { color: var(--income); }
+.amount.negative { color: var(--expense); }
+
+/* Override gradient cards */
+.balance-card,
+.income-card,
+.expense-card {
+  background: var(--card-bg) !important;
+  border-color: var(--border) !important;
+}
+
+/* Recent section */
+.dashboard-recent-section {
+  margin-bottom: 0;
+}
+
+.dashboard-recent-section .section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0;
+}
+
+.dashboard-recent-section h3 {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.view-all-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.15s ease;
+}
+
+.view-all-link:hover {
+  color: var(--text-h);
+  text-decoration: none;
+}
+
+.recent-transactions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+  overflow: hidden;
+}
+
+.empty-recent {
+  padding: 3rem;
+  text-align: center;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+}
+
+.empty-recent p {
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.add-btn {
+  display: inline-block;
+  background-color: var(--text-h);
+  color: var(--bg);
+  padding: 6px 14px;
+  border-radius: 3px;
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: opacity 0.15s ease;
+}
+
+.add-btn:hover { opacity: 0.75; }
+
+@media (max-width: 768px) {
+  .dashboard-summary-cards {
+    grid-template-columns: 1fr;
+  }
+  .dashboard-summary-cards > div {
+    border-right: none !important;
+    border-bottom: 1px solid var(--border) !important;
+  }
+  .dashboard-summary-cards > div:last-child {
+    border-bottom: none !important;
+  }
+}

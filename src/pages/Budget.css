@@ -1,0 +1,207 @@
+.budget-container {
+  width: 100%;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.budget-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.budget-header h2 {
+  margin: 0;
+  font-family: var(--heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-h);
+  letter-spacing: -0.03em;
+}
+
+.budget-header p {
+  margin: 0;
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Setup card */
+.budget-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1.5rem 2rem;
+  margin-bottom: 1px;
+  box-shadow: none;
+}
+
+.budget-card:last-child { margin-bottom: 0; }
+
+.budget-card h3 {
+  margin: 0 0 1rem;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.budget-form {
+  display: flex;
+  gap: 8px;
+}
+
+.budget-input {
+  flex: 1;
+  padding: 8px 12px !important;
+  font-family: var(--mono) !important;
+  font-size: 13px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 3px !important;
+  background-color: var(--input-bg) !important;
+  color: var(--text-h) !important;
+  outline: none;
+}
+
+.budget-btn {
+  padding: 8px 18px;
+  background-color: var(--text-h);
+  color: var(--bg);
+  border: none;
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+  white-space: nowrap;
+}
+
+.budget-btn:hover { opacity: 0.75; }
+
+/* Stats grid — inline ruled row */
+.budget-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 1px;
+}
+
+.stat-item {
+  padding: 1.5rem 2rem;
+  border-right: 1px solid var(--border) !important;
+  border-radius: 0 !important;
+  background-color: var(--card-bg) !important;
+  box-shadow: none !important;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-item:last-child { border-right: none !important; }
+
+.stat-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.stat-value {
+  font-family: var(--heading);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-h);
+  letter-spacing: -0.04em;
+}
+
+.expense-text { color: var(--expense); }
+.income-text  { color: var(--income); }
+.over-text    { color: var(--expense); font-weight: 700; }
+
+/* Progress bar */
+.progress-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 1.5rem 2rem;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 4px;
+  background-color: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background-color: var(--income);
+  border-radius: 2px;
+  transition: width 0.4s ease, background-color 0.3s ease;
+}
+
+.progress-bar-fill.over-budget { background-color: var(--expense); }
+
+.progress-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Summary card wraps stats + progress together */
+.summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: transparent;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+.summary-card h3 {
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 640px) {
+  .budget-stats { grid-template-columns: 1fr; }
+  .stat-item { border-right: none !important; border-bottom: 1px solid var(--border) !important; }
+  .stat-item:last-child { border-bottom: none !important; }
+  .budget-form { flex-direction: column; }
+  .budget-btn { width: 100%; }
+}

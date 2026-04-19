@@ -1,0 +1,112 @@
+.news-widget {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  margin-top: 2rem;
+  overflow: hidden;
+  animation: fadeUp 0.25s ease-out forwards;
+}
+
+.news-widget .section-header {
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.news-widget .section-header h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.news-title-icon {
+  color: var(--highlight);
+  font-size: 10px;
+}
+
+.news-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.news-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--text);
+  transition: background-color 0.15s ease;
+  gap: 16px;
+}
+
+.news-item:last-child {
+  border-bottom: none;
+}
+
+.news-item:hover {
+  background-color: var(--border-light);
+  transform: none;
+  box-shadow: none;
+}
+
+.news-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.news-content h4 {
+  margin: 0 0 5px;
+  color: var(--text-h);
+  font-family: var(--heading);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.news-content p {
+  margin: 0 0 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.news-meta {
+  display: flex;
+  gap: 16px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.news-meta span:first-child {
+  color: var(--highlight);
+}
+
+.news-icon {
+  color: var(--text-muted);
+  font-size: 10px;
+  opacity: 0.4;
+  flex-shrink: 0;
+  transition: opacity 0.15s ease;
+}
+
+.news-item:hover .news-icon {
+  opacity: 0.9;
+  transform: none;
+}
